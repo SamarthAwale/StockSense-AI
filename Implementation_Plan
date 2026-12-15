@@ -1,0 +1,253 @@
+## Step 1 — Architecture and Implementation Plan
+
+The repository already contains a working foundation for:
+
+- Yahoo Finance and CSV data ingestion
+- Local caching and historical datasets
+- OHLCV cleaning and validation
+- Technical indicators
+- Chronological train/validation/test splits
+- Regression and direction-model workflow
+- Conformal-style intervals
+- SQLite persistence
+- Initial Streamlit dashboard
+- Unit tests
+
+The remaining work should extend this foundation incrementally.
+
+### Target architecture
+```
+StockSense-AI/
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── .env.example
+│
+├── data/
+│   ├── cache/
+│   ├── historical/
+│   ├── uploads/
+│   └── sample/
+│
+├── models/
+│   └── saved/
+│
+├── database/
+│   ├── __init__.py
+│   └── db_manager.py
+│
+├── modules/
+│   ├── data_collection.py
+│   ├── indicators.py
+│   ├── preprocessing.py
+│   ├── price_prediction.py
+│   ├── direction_prediction.py
+│   ├── model_workflow.py
+│   ├── sentiment_analysis.py
+│   ├── regime_detection.py
+│   ├── explainable_ai.py
+│   ├── confidence_engine.py
+│   ├── virtual_trading.py
+│   ├── drift_monitor.py
+│   └── backtesting.py
+│
+├── pages/
+│   ├── 1_Market_Overview.py
+│   ├── 2_AI_Prediction.py
+│   ├── 3_News_Intelligence.py
+│   ├── 4_Explainable_AI.py
+│   ├── 5_Virtual_Trading.py
+│   ├── 6_Backtesting.py
+│   └── 7_Model_Performance.py
+│
+└── tests/
+    ├── test_data_pipeline.py
+    ├── test_model_workflow.py
+    ├── test_database.py
+    ├── test_trading.py
+    ├── test_sentiment.py
+    └── test_backtesting.py
+```
+
+### Data flow
+```
+Yahoo Finance / CSV
+        ↓
+Validation and cleaning
+        ↓
+Technical indicators and lagged features
+        ↓
+Chronological supervised dataset
+        ↓
+Regression + classification models
+        ↓
+Validation residuals and confidence interval
+        ↓
+Prediction, SHAP, regime and drift analysis
+        ↓
+Streamlit dashboard
+```
+
+News follows a separate path:
+```
+GDELT DOC API
+      ↓
+Duplicate removal and date normalization
+      ↓
+FinBERT sentiment
+      ↓
+Lightweight fallback if unavailable
+      ↓
+Company/date sentiment aggregation
+```
+
+Virtual trading remains fully local:
+```
+User BUY/SELL request
+        ↓
+Validation against cash and holdings
+        ↓
+SQLite transaction
+        ↓
+Portfolio calculation and P&L
+```
+
+## Windows setup commands
+```
+cd D:\samarthpractice\StockSense-AI
+
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements.txt
+
+python -m streamlit run app.py
+```
+
+If PowerShell blocks activation:
+```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+Run tests with the project interpreter:
+```
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The global Python installation does not currently have `pytest` installed, so tests must use `.venv`.
+
+## Realistic implementation sequence
+
+### Milestone 1 — Core data platform
+
+Already largely implemented:
+
+- Supported Indian symbols
+- Yahoo Finance retrieval
+- CSV upload fallback
+- Cache and historical storage
+- Data validation
+- Technical indicators
+- Leakage-safe targets
+
+Acceptance criteria:
+
+- No synthetic market prices
+- Every dataset displays source and retrieval timestamp
+- Failed external requests produce visible errors
+
+### Milestone 2 — Prediction engine
+
+Already largely implemented:
+
+- Random Forest regression
+- XGBoost regression when available
+- Random Forest direction classifier
+- XGBoost direction classifier when available
+- Naive close baseline
+- Chronological splits
+- Saved Joblib models
+
+Next improvements:
+
+- Walk-forward evaluation
+- Balanced accuracy and F1 reporting
+- Explicit validation-based model selection
+- Model metadata and feature-schema validation
+
+### Milestone 3 — News and market intelligence
+
+Implement next:
+
+- `modules/sentiment_analysis.py`
+- GDELT retrieval
+- duplicate headline handling
+- FinBERT inference
+- clearly labelled keyword-based fallback
+- daily and company-level aggregation
+
+### Milestone 4 — Explainability and uncertainty
+
+Implement:
+
+- `modules/explainable_ai.py`
+- SHAP TreeExplainer where supported
+- fallback feature importance when SHAP is unavailable
+- validation-residual conformal intervals
+- interval coverage evaluation on the untouched test set
+
+### Milestone 5 — Trading and backtesting
+
+Implement:
+
+- SQLite portfolio state
+- BUY/SELL validation
+- brokerage and slippage
+- realized/unrealized P&L
+- walk-forward backtesting
+- cumulative return and drawdown calculations
+
+### Milestone 6 — Drift and dashboard integration
+
+Implement:
+
+- rolling prediction-error monitoring
+- recent-vs-validation error comparison
+- PSI or a simple distribution-shift detector
+- retraining recommendations
+- all seven Streamlit pages
+- shared dark theme and reusable chart/KPI components
+
+### Milestone 7 — Verification and presentation
+
+Finish with:
+
+- unit and integration tests
+- README installation and limitations
+- no-fabrication checks
+- 3-minute demonstration script
+- presentation outline
+- clean GitHub-ready repository
+
+## Important scope decisions
+
+To keep this usable on an 8 GB Windows laptop:
+
+- FinBERT loads lazily and is optional.
+- SHAP falls back to native model importance if unavailable.
+- XGBoost remains optional at runtime.
+- No real broker connection is implemented.
+- No automatic retraining is performed.
+- All predictions are labelled as research estimates, not financial advice.
+- Demo data, if used, will always be explicitly labelled.
+
+The next implementation milestone is the news intelligence, regime detection, and dashboard integration layer.
+
+
+
+
+
+it says this

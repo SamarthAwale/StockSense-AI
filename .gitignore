@@ -1,0 +1,43 @@
+# Virtual environments and Python caches
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/
+*.pem
+*.key
+
+# Private runtime databases and generated content
+*.db
+*.sqlite
+*.sqlite3
+!data/sample/*.db
+*.log
+logs/
+data/uploads/*
+data/cache/*
+data/historical/*
+data/**/*.tmp
+exports/
+models/*
+!models/.gitkeep
+
+# Archives and local review artifacts
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local backups
+backups/

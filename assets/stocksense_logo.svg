@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
+  <title id="title">StockSense AI</title><desc id="desc">Geometric rising market mark and StockSense AI wordmark</desc>
+  <rect width="520" height="128" rx="24" fill="#0D1422"/>
+  <path d="M33 89V39h14v36h18V52h14v23h18V31h14v58H33Z" fill="#3B82F6"/>
+  <path d="m38 75 26-23 18 11 29-34 9 8-36 43-19-12-18 17Z" fill="#38BDF8"/>
+  <circle cx="111" cy="29" r="7" fill="#22C55E"/>
+  <text x="143" y="62" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="1">STOCKSENSE</text>
+  <text x="144" y="94" fill="#94A3B8" font-family="Arial, sans-serif" font-size="17" letter-spacing="3">AI &#183; INTELLIGENT MARKETS</text>
+</svg>

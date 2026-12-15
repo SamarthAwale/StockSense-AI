@@ -1,0 +1,13 @@
+streamlit==1.45.1
+pandas==2.2.3
+numpy==2.2.6
+yfinance==0.2.61
+scikit-learn==1.6.1
+plotly==6.1.2
+SQLAlchemy==2.0.41
+requests==2.32.3
+joblib==1.5.1
+scipy==1.15.3
+pytest==8.3.5
+
+python-dotenv==1.1.0
