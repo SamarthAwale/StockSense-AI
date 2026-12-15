@@ -41,3 +41,6 @@ models/*
 
 # Local backups
 backups/
+
+# Large demonstration video
+StockSense-AI-Demonstartion.mp4
